@@ -75,6 +75,10 @@ class LoginHintTests(unittest.TestCase):
                 dashboard.initialise_state = lambda config: dashboard.DashboardState("test", "", "", "", 1000)
                 dashboard.fetch_vms = lambda: ([], "")
                 dashboard.fetch_hardware = lambda: dashboard.HardwareSnapshot()
+                dashboard._storage_entries = lambda: []
+                dashboard._local_disks = lambda: []
+                dashboard._zfs_pools = lambda: []
+                dashboard._cpu_temperature = lambda: None
                 dashboard.run_all_probes = lambda config: None
                 class Sampler:
                     def __init__(self, *args): pass

@@ -35,6 +35,10 @@ def install_fixture(g, fault):
     g["initialise_state"] = state
     g["fetch_vms"] = lambda: ([], "")
     g["fetch_hardware"] = lambda: g["HardwareSnapshot"]()
+    g["_storage_entries"] = lambda: []
+    g["_local_disks"] = lambda: []
+    g["_zfs_pools"] = lambda: []
+    g["_cpu_temperature"] = lambda: None
     g["run_all_probes"] = lambda config: g["ProbeBundle"]({}, g["NetworkDiscovery"]("", "", "", 1000))
 
     class Sampler:
